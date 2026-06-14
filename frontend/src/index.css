@@ -1,0 +1,107 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  * {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+  }
+  html {
+    font-family: "Inter", system-ui, sans-serif;
+    background-color: #0F0F23;
+    color: #E2E8F0;
+    -webkit-font-smoothing: antialiased;
+  }
+  body {
+    background-color: #0F0F23;
+    min-height: 100vh;
+  }
+  ::-webkit-scrollbar {
+    width: 6px;
+    height: 6px;
+  }
+  ::-webkit-scrollbar-track {
+    background: #16163A;
+  }
+  ::-webkit-scrollbar-thumb {
+    background: #4F46E5;
+    border-radius: 3px;
+  }
+  ::-webkit-scrollbar-thumb:hover {
+    background: #6366F1;
+  }
+}
+
+@layer components {
+  .glass-card {
+    @apply bg-glass border border-glass-border rounded-2xl backdrop-blur-sm;
+  }
+  .glass-card-hover {
+    @apply glass-card hover:border-brand-500/30 hover:bg-glass-hover transition-all duration-300;
+  }
+  .score-ring {
+    transform-origin: center;
+    transition: stroke-dashoffset 1.5s ease-in-out;
+  }
+  .agent-bubble {
+    @apply rounded-2xl p-4 text-sm leading-relaxed backdrop-blur-sm;
+  }
+  .glow-indigo {
+    box-shadow: 0 0 30px rgba(99, 102, 241, 0.25);
+  }
+  .glow-emerald {
+    box-shadow: 0 0 20px rgba(16, 185, 129, 0.2);
+  }
+  .gradient-text {
+    @apply bg-gradient-to-r from-brand-400 to-purple-400 bg-clip-text text-transparent;
+  }
+  .section-title {
+    @apply text-xl font-bold text-white mb-1;
+  }
+  .section-subtitle {
+    @apply text-sm text-slate-400;
+  }
+  .tag {
+    @apply inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium;
+  }
+  .input-field {
+    @apply w-full bg-surface-card border border-surface-border rounded-xl px-4 py-3
+           text-white placeholder-slate-500 focus:outline-none focus:border-brand-500
+           focus:ring-1 focus:ring-brand-500/50 transition-all duration-200 text-sm;
+  }
+  .textarea-field {
+    @apply input-field resize-none min-h-[100px];
+  }
+  .btn-primary {
+    @apply inline-flex items-center justify-center gap-2 px-6 py-3 rounded-xl
+           bg-brand-500 hover:bg-brand-600 text-white font-semibold text-sm
+           transition-all duration-200 disabled:opacity-50 disabled:cursor-not-allowed
+           focus:outline-none focus:ring-2 focus:ring-brand-500/50;
+  }
+  .btn-ghost {
+    @apply inline-flex items-center justify-center gap-2 px-4 py-2 rounded-lg
+           text-slate-400 hover:text-white hover:bg-glass transition-all duration-200 text-sm;
+  }
+  .label {
+    @apply text-sm font-medium text-slate-300 mb-1.5 block;
+  }
+}
+
+.bg-grid-pattern {
+  background-size: 40px 40px;
+}
+
+.typing-dots::after {
+  content: '';
+  animation: typing-dots 1.4s steps(4, end) infinite;
+}
+
+@keyframes typing-dots {
+  0%   { content: ''; }
+  25%  { content: '.'; }
+  50%  { content: '..'; }
+  75%  { content: '...'; }
+  100% { content: ''; }
+}

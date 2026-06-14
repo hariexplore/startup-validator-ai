@@ -1,0 +1,31 @@
+version: "3.8"
+
+services:
+  startupvalidator:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    image: startupvalidator:latest
+    container_name: startupvalidator
+    restart: unless-stopped
+    env_file: .env
+    volumes:
+      - ./data:/app/data
+      - ./logs:/app/logs
+    networks:
+      - n8n_default
+    labels:
+      - "traefik.enable=true"
+      # Router: /startup → startupvalidator container
+      - "traefik.http.routers.startupvalidator.rule=Host(`n8n.srv1622413.hstgr.cloud`) && PathPrefix(`/startup`)"
+      - "traefik.http.routers.startupvalidator.entrypoints=websecure"
+      - "traefik.http.routers.startupvalidator.tls=true"
+      - "traefik.http.routers.startupvalidator.tls.certresolver=mytlschallenge"
+      - "traefik.http.routers.startupvalidator.middlewares=sv-strip"
+      # StripPrefix: remove /startup before forwarding to FastAPI
+      - "traefik.http.middlewares.sv-strip.stripprefix.prefixes=/startup"
+      - "traefik.http.services.startupvalidator.loadbalancer.server.port=8000"
+
+networks:
+  n8n_default:
+    external: true
